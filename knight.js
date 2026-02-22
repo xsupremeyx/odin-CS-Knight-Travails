@@ -24,6 +24,10 @@ const keyToPosition = (key) => {
     return key.split(',').map(Number);
 }
 
+const displayMoveSequence = (sequence) => {
+    return sequence.map(pos => `[${pos[0]}, ${pos[1]}]`).join(' -> ');
+}
+
 const knightMoves = (start,end) => {
     const startKey = positionToKey(start);
     const endKey = positionToKey(end);
@@ -31,7 +35,7 @@ const knightMoves = (start,end) => {
     const visited = new Set();
     const parentMap = new Map();
 
-    if (startKey === endKey) return;
+    if (startKey === endKey) return [start]; // No moves needed
     queue.push(start);
     visited.add(startKey);
     parentMap.set(startKey, null);
@@ -42,6 +46,7 @@ const knightMoves = (start,end) => {
 
         if(currentKey === endKey){
             // Stop behaviour
+            break;
         }
         const moves = knightPossibleMoves(current);
         for (const move of moves){
@@ -53,7 +58,15 @@ const knightMoves = (start,end) => {
             }
         }
     }
+    // Reconstruct path
+    const path = [];
+    let currentKey = endKey;
+    while (currentKey !== null){
+        path.push(keyToPosition(currentKey));
+        currentKey = parentMap.get(currentKey);
+    }
+    return path.reverse();
 }
 
-export { knightPossibleMoves, positionToKey, keyToPosition, knightMoves };
+export { knightPossibleMoves, positionToKey, keyToPosition, knightMoves, displayMoveSequence };
 
