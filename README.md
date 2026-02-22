@@ -1,0 +1,2 @@
+### Odin Knight Travails 
+it is a project that implements the Knight's Travails algorithm to find the shortest path for a knight on a chessboard. The project is built using JavaScript and includes tests to ensure the correctness of the implementation.
