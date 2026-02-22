@@ -25,7 +25,34 @@ const keyToPosition = (key) => {
 }
 
 const knightMoves = (start,end) => {
-    // 
+    const startKey = positionToKey(start);
+    const endKey = positionToKey(end);
+    const queue = [];
+    const visited = new Set();
+    const parentMap = new Map();
+
+    if (startKey === endKey) return;
+    queue.push(start);
+    visited.add(startKey);
+    parentMap.set(startKey, null);
+
+    while (queue.length > 0){
+        const current = queue.shift();
+        const currentKey = positionToKey(current);
+
+        if(currentKey === endKey){
+            // Stop behaviour
+        }
+        const moves = knightPossibleMoves(current);
+        for (const move of moves){
+            const moveKey = positionToKey(move);
+            if(!visited.has(moveKey)){
+                visited.add(moveKey);
+                parentMap.set(moveKey,currentKey);
+                queue.push(move);
+            }
+        }
+    }
 }
 
 export { knightPossibleMoves, positionToKey, keyToPosition, knightMoves };
